@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-emerald: #059669;
+  --color-brand-stone: #f5f5f4;
+  --color-brand-amber: #d97706;
+  --color-brand-olive: #65a30d;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-stone text-zinc-900 antialiased selection:bg-brand-emerald/30;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 px-6 md:px-12 lg:px-24;
+  }
+
+  .container-xl {
+    @apply max-w-7xl mx-auto w-full;
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl shadow-zinc-200/50;
+  }
+
+  .btn-primary {
+    @apply bg-brand-emerald text-white px-8 py-4 rounded-full font-medium hover:bg-brand-emerald/90 transition-all active:scale-95 shadow-lg shadow-brand-emerald/20;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-brand-emerald border border-brand-emerald/20 px-8 py-4 rounded-full font-medium hover:bg-zinc-50 transition-all active:scale-95 shadow-sm;
+  }
+}
+
